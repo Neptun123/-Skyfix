@@ -1,0 +1,783 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <title>SkyFix Drones — ремонт и запчасти DJI Mavic 3 в Москве</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SkyFix Drones — ремонт дронов DJI Mavic 3 в Москве, запчасти, бесплатная диагностика и консультация. Приём на Пролетарском проспекте 20к2, отправка по всей России.">
+  <style>
+    :root {
+      --bg: #05070b;
+      --bg2: #0b1018;
+      --accent: #18b0ff;
+      --accent-soft: rgba(24,176,255,0.12);
+      --text: #f5f5f7;
+      --muted: #a0a4b0;
+      --danger: #ff5c5c;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: radial-gradient(circle at top, #11192a 0, #05070b 45%);
+      color: var(--text);
+      line-height: 1.6;
+      scroll-behavior: smooth;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(16px);
+      background: linear-gradient(to bottom, rgba(5,7,11,0.9), rgba(5,7,11,0.7));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+    }
+    .logo {
+      display: flex; align-items: center; gap: 10px; font-weight: 600; letter-spacing: 0.04em;
+    }
+    .logo-mark {
+      width: 26px; height: 26px; border-radius: 9px;
+      background: radial-gradient(circle at 20% 20%, #52e5ff, #0066ff);
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 0 18px rgba(24,176,255,0.7);
+      font-size: 14px;
+    }
+    nav ul { display: flex; gap: 18px; list-style: none; font-size: 14px; }
+    nav a { color: var(--muted); }
+    nav a:hover { color: var(--text); text-decoration: none; }
+    .nav-cta {
+      display: flex; align-items: center; gap: 8px; font-size: 13px;
+      color: var(--muted); flex-wrap: wrap; justify-content: flex-end;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 9px 16px; border-radius: 999px; border: none; cursor: pointer;
+      font: inherit; transition: 0.18s ease;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #18b0ff, #0076ff);
+      color: #fff;
+      box-shadow: 0 0 16px rgba(24,176,255,0.5);
+    }
+    .btn-primary:hover { transform: translateY(-1px); box-shadow: 0 0 22px rgba(24,176,255,0.7); }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.25);
+      color: var(--text);
+    }
+    .btn-outline:hover { background: rgba(255,255,255,0.06); }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 48px;
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-tag {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(24,176,255,0.08);
+      border: 1px solid rgba(24,176,255,0.35);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      margin-bottom: 16px;
+    }
+    .hero h1 {
+      font-size: clamp(30px, 4vw, 40px);
+      line-height: 1.05;
+      margin-bottom: 14px;
+    }
+    .hero p {
+      color: var(--muted);
+      max-width: 460px;
+      font-size: 15px;
+      margin-bottom: 18px;
+    }
+    .hero-meta {
+      display: flex; gap: 18px; margin-top: 16px; flex-wrap: wrap;
+      font-size: 12px; color: var(--muted);
+    }
+    .hero-meta span { display: inline-flex; align-items: center; gap: 6px; }
+    .hero-meta-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: #18ff89; box-shadow: 0 0 10px rgba(24,255,137,0.9);
+    }
+    .hero-buttons { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+
+    .hero-card {
+      position: relative;
+      background: radial-gradient(circle at top, #151c2b, #05070b);
+      border-radius: 26px;
+      padding: 22px 20px 20px;
+      border: 1px solid rgba(255,255,255,0.06);
+      box-shadow: 0 22px 45px rgba(0,0,0,0.65);
+      overflow: hidden;
+    }
+    .hero-card-tag {
+      font-size: 11px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      margin-bottom: 8px;
+    }
+    .hero-drone {
+      margin-top: 6px;
+      border-radius: 18px;
+      padding: 16px 14px 14px;
+      background: radial-gradient(circle at 10% 0, rgba(24,176,255,0.25), transparent 55%), #05070b;
+      border: 1px solid rgba(255,255,255,0.04);
+    }
+    .hero-drone-header {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 13px;
+    }
+    .hero-drone-title { font-weight: 500; }
+    .status-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(24,176,255,0.12);
+      color: var(--accent);
+      border: 1px solid rgba(24,176,255,0.5);
+    }
+    .hero-drone-body {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 10px;
+      align-items: center;
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .hero-drone-cta {
+      margin-top: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--muted);
+    }
+    .hero-drone-cta .btn {
+      padding-inline: 14px;
+      font-size: 12px;
+    }
+
+    .pill-group {
+      display: flex; flex-wrap: wrap; gap: 6px;
+      margin-top: 12px;
+    }
+    .pill {
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.18);
+      color: var(--muted);
+    }
+
+    /* Sections */
+    section { padding: 32px 0 6px; }
+    .section-header {
+      display: flex; justify-content: space-between; align-items: baseline;
+      gap: 16px; margin-bottom: 16px;
+    }
+    .section-header h2 { font-size: 20px; }
+    .section-header p { font-size: 13px; color: var(--muted); max-width: 420px; }
+
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+    .chip {
+      border-radius: 999px;
+      padding: 8px 12px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: linear-gradient(135deg, rgba(17,25,40,0.9), rgba(5,7,11,0.9));
+      font-size: 13px;
+      display: flex; align-items: center; justify-content: space-between;
+      color: var(--muted);
+    }
+    .chip span:first-child { color: var(--text); }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 1.1fr);
+      gap: 18px;
+    }
+    .card {
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: linear-gradient(145deg, rgba(11,16,28,0.95), rgba(5,7,11,0.96));
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .card h3 {
+      font-size: 15px;
+      margin-bottom: 8px;
+    }
+    .card p {
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+    .list {
+      list-style: none;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 4px;
+      margin-bottom: 6px;
+    }
+    .list li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(24,176,255,0.12);
+      border: 1px solid rgba(24,176,255,0.45);
+      font-size: 11px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .parts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .part-card {
+      border-radius: 14px;
+      padding: 10px 11px;
+      background: linear-gradient(145deg, rgba(10,16,28,0.94), rgba(5,7,11,0.96));
+      border: 1px solid rgba(255,255,255,0.07);
+      font-size: 12px;
+      color: var(--muted);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .part-card strong { color: var(--text); font-size: 13px; }
+    .part-meta { display: flex; justify-content: space-between; font-size: 11px; }
+    .price-placeholder {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .geo {
+      border-radius: 16px;
+      padding: 14px 14px 12px;
+      background: radial-gradient(circle at top left, rgba(24,176,255,0.22), rgba(5,7,11,0.98));
+      border: 1px solid rgba(255,255,255,0.09);
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 8px;
+    }
+    .geo strong { color: var(--text); }
+
+    .contact {
+      margin-top: 10px;
+      border-radius: 18px;
+      padding: 16px 16px 14px;
+      background: linear-gradient(145deg, #09101e, #05070b);
+      border: 1px solid rgba(255,255,255,0.09);
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 14px;
+      font-size: 13px;
+    }
+    .contact-ways {
+      display: grid; gap: 6px; color: var(--muted);
+    }
+    .contact-ways span strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+    .contact small { font-size: 11px; color: var(--muted); }
+
+    form {
+      display: grid; gap: 8px;
+    }
+    label {
+      font-size: 12px;
+      color: var(--muted);
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 7px 9px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(3,5,10,0.9);
+      color: var(--text);
+      font: inherit;
+      resize: vertical;
+      min-height: 34px;
+    }
+    input::placeholder, textarea::placeholder {
+      color: rgba(160,164,176,0.8);
+      font-size: 12px;
+    }
+    textarea { min-height: 70px; }
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .form-status {
+      margin-top: 6px;
+      font-size: 12px;
+      color: var(--muted);
+      min-height: 16px;
+    }
+    .form-status.success { color: #4ade80; }
+    .form-status.error { color: #f97373; }
+
+    footer {
+      padding: 18px 0 22px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .footer-inner {
+      display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      padding-top: 12px;
+    }
+
+    @media (max-width: 800px) {
+      .hero { grid-template-columns: 1fr; padding-top: 26px; }
+      .cards-grid, .contact { grid-template-columns: 1fr; }
+      nav ul { display: none; }
+      header { position: static; }
+      .nav-cta { justify-content: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="logo">
+      <div class="logo-mark">SF</div>
+      <span>SkyFix Drones</span>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#services">Услуги</a></li>
+        <li><a href="#models">Модели</a></li>
+        <li><a href="#parts">Запчасти</a></li>
+        <li><a href="#contact">Контакты</a></li>
+      </ul>
+    </nav>
+    <div class="nav-cta">
+      <span>Менеджер: Сергей</span>
+      <a href="tel:+79776312736" class="btn btn-primary">Позвонить</a>
+      <a href="https://t.me/TruDyd" target="_blank" rel="noopener" class="btn btn-outline">Написать в Telegram</a>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+  <!-- HERO -->
+  <section class="hero">
+    <div>
+      <div class="hero-tag">
+        <span>Сервис DJI Mavic 3</span>
+      </div>
+      <h1>Профессиональный ремонт и запчасти для DJI Mavic 3 в Москве</h1>
+      <p>
+        SkyFix Drones — сервис по ремонту дронов линейки DJI Mavic 3 и продаже оригинальных и аналоговых запчастей
+        с отправкой по всей России. Бесплатная диагностика и консультация перед ремонтом.
+      </p>
+      <div class="hero-buttons">
+        <a href="#request-form" class="btn btn-primary">Записаться на ремонт</a>
+        <a href="#parts" class="btn btn-outline">Каталог запчастей</a>
+      </div>
+      <div class="hero-meta">
+        <span><span class="hero-meta-dot"></span> Приём в Москве, отправка по РФ</span>
+        <span>Бесплатная диагностика и консультация</span>
+      </div>
+      <div class="pill-group">
+        <div class="pill">DJI Mavic 3 / 3 Pro / 3E / 3T / 3C</div>
+        <div class="pill">Ремонт корпусов, подвеса, ESC, GPS</div>
+      </div>
+    </div>
+
+    <aside class="hero-card" aria-label="Пример заявки на ремонт">
+      <div class="hero-card-tag">Пример заявки</div>
+      <div class="hero-drone">
+        <div class="hero-drone-header">
+          <div>
+            <div class="hero-drone-title">DJI Mavic 3 Pro</div>
+            <div style="font-size:11px;color:var(--muted);">Падение, поврежден луч и подвес</div>
+          </div>
+          <span class="status-pill">В работе</span>
+        </div>
+        <div class="hero-drone-body">
+          <div>
+            <div>Работы:</div>
+            <div>• замена мотора луча</div>
+            <div>• ремонт подвеса камеры</div>
+            <div>• калибровка видеодатчиков</div>
+          </div>
+          <div>
+            <div>Срок: 2–4 дня*</div>
+            <div>Диагностика: бесплатно</div>
+            <div>Консультация: бесплатно</div>
+          </div>
+        </div>
+        <div class="hero-drone-cta">
+          <span>*Сроки зависят от загруженности сервиса</span>
+          <a href="#request-form" class="btn btn-outline">Оформить заявку</a>
+        </div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- MODELS -->
+  <section id="models">
+    <div class="section-header">
+      <h2>С какими моделями работаем</h2>
+      <p>Обслуживаем всю линейку DJI Mavic 3: от любительских версий до enterprise‑решений с тепловизором и матричной камерой.</p>
+    </div>
+    <div class="models-grid">
+      <div class="chip">
+        <span>DJI Mavic 3</span>
+        <span>базовая версия</span>
+      </div>
+      <div class="chip">
+        <span>DJI Mavic 3 Pro</span>
+        <span>трёхкамерная система</span>
+      </div>
+      <div class="chip">
+        <span>DJI Mavic 3E</span>
+        <span>enterprise</span>
+      </div>
+      <div class="chip">
+        <span>DJI Mavic 3T</span>
+        <span>тепловизор</span>
+      </div>
+      <div class="chip">
+        <span>DJI Mavic 3C</span>
+        <span>корпоративная версия</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-header">
+      <h2>Услуги ремонта дронов</h2>
+      <p>Полный цикл сервиса: от замены корпуса до ремонта электроники и калибровки датчиков, чтобы вернуть дрон в рабочее состояние.</p>
+    </div>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Механический ремонт</h3>
+        <p>Восстановление после падений, ударов и износа, с использованием качественных запчастей.</p>
+        <ul class="list">
+          <li>Замена моторов лучей</li>
+          <li>Замена лучей</li>
+          <li>Замена корпуса</li>
+          <li>Замена верхней крышки корпуса</li>
+          <li>Замена нижней крышки корпуса</li>
+          <li>Замена ножек лучей</li>
+        </ul>
+        <span class="badge">Бесплатная диагностика перед ремонтом</span>
+      </div>
+
+      <div class="card">
+        <h3>Электроника и оптика</h3>
+        <p>Точный ремонт узлов, влияющих на стабильность полёта, изображение и навигацию.</p>
+        <ul class="list">
+          <li>Ремонт подвеса камеры</li>
+          <li>Ремонт или замена камеры</li>
+          <li>Калибровка и устранение ошибок видеодатчиков</li>
+          <li>Ремонт или замена ESC‑платы</li>
+          <li>Ремонт или замена GPS‑платы</li>
+          <li>Ремонт и устранение ошибок (ошибки датчиков, нестабильный полёт)</li>
+        </ul>
+        <span class="badge">Бесплатная консультация по ремонту</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PARTS -->
+  <section id="parts">
+    <div class="section-header">
+      <h2>Запчасти и ориентировочные цены</h2>
+      <p>Основные компоненты DJI Mavic 3 доступны как отдельные позиции. Цены указаны для ориентира, уточняются у менеджера.</p>
+    </div>
+
+    <div class="card">
+      <h3>Популярные запчасти</h3>
+      <div class="parts-grid">
+        <div class="part-card">
+          <strong>Луч в сборе</strong>
+          <div class="part-meta">
+            <span>В сборе с мотором</span>
+            <span class="price-placeholder">5 500 ₽</span>
+          </div>
+          <span>Готовый к установке модуль для замены повреждённого луча после падений и ударов.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Луч без мотора</strong>
+          <div class="part-meta">
+            <span>Корпус луча</span>
+            <span class="price-placeholder">3 500 ₽</span>
+          </div>
+          <span>Используется, если мотор остался в рабочем состоянии, а пострадал только луч.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Верхняя крышка корпуса Mavic 3 Pro</strong>
+          <div class="part-meta">
+            <span>Оригинал</span>
+            <span class="price-placeholder">3 000 ₽</span>
+          </div>
+          <span>Позволяет восстановить внешний вид и жёсткость корпуса после трещин и царапин.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Верхняя крышка корпуса Mavic 3T</strong>
+          <div class="part-meta">
+            <span>Оригинал</span>
+            <span class="price-placeholder">3 500 ₽</span>
+          </div>
+          <span>Корпусная деталь специально для версии с тепловизором.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Корпус (аналог)</strong>
+          <div class="part-meta">
+            <span>Совместимый</span>
+            <span class="price-placeholder">4 500 ₽</span>
+          </div>
+          <span>Бюджетное решение для восстановления дрона при серьёзных повреждениях корпуса.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Корпус (оригинал)</strong>
+          <div class="part-meta">
+            <span>Оригинальный корпус</span>
+            <span class="price-placeholder">6 500 ₽</span>
+          </div>
+          <span>Максимально точная посадка и сохранение заводской геометрии.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Моторы луча (аналог)</strong>
+          <div class="part-meta">
+            <span>Совместимый</span>
+            <span class="price-placeholder">1 800 ₽</span>
+          </div>
+          <span>Подходят для недорогого восстановления тяги при ограниченном бюджете.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Мотор луча (оригинал)</strong>
+          <div class="part-meta">
+            <span>Оригинал</span>
+            <span class="price-placeholder">3 000 ₽</span>
+          </div>
+          <span>Обеспечивает стабильные характеристики и ресурс, как с завода.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>Нижняя крышка корпуса</strong>
+          <div class="part-meta">
+            <span>Корпусная деталь</span>
+            <span class="price-placeholder">3 000 ₽</span>
+          </div>
+          <span>Замена при повреждениях снизу корпуса, сколах и трещинах.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>ESC‑плата</strong>
+          <div class="part-meta">
+            <span>Управление моторами</span>
+            <span class="price-placeholder">9 900 ₽</span>
+          </div>
+          <span>Решает проблемы с ошибками ESC, рывками и отсутствием запуска моторов.</span>
+        </div>
+
+        <div class="part-card">
+          <strong>GPS Mavic 3 Pro (без IMU)</strong>
+          <div class="part-meta">
+            <span>Модуль навигации</span>
+            <span class="price-placeholder">14 500 ₽</span>
+          </div>
+          <span>Восстанавливает корректную работу навигации, поиск спутников и удержание позиции.</span>
+        </div>
+      </div>
+
+      <p style="margin-top:10px;font-size:12px;color:var(--muted);">
+        Полный каталог: все компоненты дрона с отдельными карточками, описанием и актуальными ценами можно оформить в виде таблицы или интернет‑витрины по запросу.
+      </p>
+    </div>
+  </section>
+
+  <!-- GEO + CONTACT -->
+  <section id="contact">
+    <div class="section-header">
+      <h2>Адрес, доставка и контакты</h2>
+      <p>Можно привезти дрон лично, отправить СДЭК или через ПВЗ Яндекс/Озон рядом с мастерской.</p>
+    </div>
+
+    <div class="geo">
+      <div><strong>Наш адрес (приём и выдача):</strong> Москва, Пролетарский проспект, 20к2</div>
+      <div>
+        <strong>Ближайший СДЭК:</strong> Москва, Кустанайская улица, 53к1 —
+        удобно для отправки и получения дронов из регионов.
+      </div>
+      <div>
+        <strong>Ближайший ПВЗ Яндекс/Озон:</strong> Москва, Пролетарский проспект, 20к2 —
+        можно оформить доставку запчастей и отправку дронов.
+      </div>
+      <div>
+        <strong>Ссылки на карты:</strong>
+        <a href="https://yandex.ru/navi/org/remtsentr/52608283392?si=xhbkv5gr3qndvmeqnbfxaba2dr" target="_blank" rel="noopener">Яндекс Навигатор</a>,
+        <a href="https://2gis.ru/moscow/geo/70000001057853424" target="_blank" rel="noopener">2ГИС</a>
+      </div>
+    </div>
+
+    <div class="contact">
+      <div>
+        <h3>Как связаться</h3>
+        <div class="contact-ways">
+          <span><strong>Телефон:</strong> <a href="tel:+79776312736">+7 977 631‑27‑36</a> (менеджер Сергей)</span>
+          <span><strong>Telegram:</strong> <a href="https://t.me/TruDyd" target="_blank" rel="noopener">@TruDyd</a></span>
+          <span><strong>Главное преимущество:</strong> бесплатная диагностика и бесплатная консультация перед ремонтом и покупкой запчастей.</span>
+        </div>
+        <br />
+        <h3>Как оформить заявку</h3>
+        <div class="contact-ways">
+          <span><strong>1.</strong> Опишите модель дрона и проблему в форме или в мессенджере.</span>
+          <span><strong>2.</strong> Мы свяжемся с вами, уточним детали и сориентируем по срокам и стоимости.</span>
+          <span><strong>3.</strong> Привозите дрон в Москву или отправляйте из региона (СДЭК, ПВЗ Яндекс/Озон).</span>
+        </div>
+        <small>Контакты можно дополнить email‑адресом или ссылкой на мессенджер‑бота.</small>
+      </div>
+
+      <div id="request-form">
+        <!-- Форма с Formspree -->
+        <form id="contactForm" action="https://formspree.io/f/xkozkkpb" method="POST">
+          <input type="hidden" name="_subject" value="Заявка с сайта SkyFix Drones">
+          <input type="hidden" name="_language" value="ru">
+
+          <div class="form-row">
+            <div>
+              <label for="name">Имя</label>
+              <input id="name" name="Имя" type="text" placeholder="Как к вам обращаться?" required />
+            </div>
+            <div>
+              <label for="phone">Телефон или мессенджер</label>
+              <input id="phone" name="Телефон или мессенджер" type="text" placeholder="+7 9.." required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div>
+              <label for="model">Модель дрона</label>
+              <select id="model" name="Модель дрона">
+                <option>DJI Mavic 3</option>
+                <option>DJI Mavic 3 Pro</option>
+                <option>DJI Mavic 3E</option>
+                <option>DJI Mavic 3T</option>
+                <option>DJI Mavic 3C</option>
+                <option>Другая / не уверен</option>
+              </select>
+            </div>
+            <div>
+              <label for="type">Тип услуги</label>
+              <select id="type" name="Тип услуги">
+                <option>Ремонт дрона</option>
+                <option>Покупка запчастей</option>
+                <option>Консультация</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="desc">Опишите проблему или нужные запчасти</label>
+            <textarea id="desc" name="Описание" placeholder="Например: после падения не работает подвес, ошибка ESC, нужен луч в сборе и нижняя крышка корпуса." required></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-primary">Отправить запрос</button>
+          <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+            <a href="https://t.me/TruDyd" target="_blank" rel="noopener" class="btn btn-outline">Быстро написать в Telegram</a>
+          </div>
+          <div id="formStatus" class="form-status"></div>
+        </form>
+        <small>Заявки отправляются через Formspree и приходят на вашу почту, также хранятся в личном кабинете Formspree (в пределах лимита тарифа).</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-inner">
+    <span>© SkyFix Drones, Москва. Ремонт и запчасти для DJI Mavic 3.</span>
+    <span>Менеджер: Сергей • Telegram: @TruDyd</span>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('formStatus');
+
+  form.addEventListener('submit', async function(e) {
+    e.preventDefault();
+    status.textContent = 'Отправляем заявку...';
+    status.className = 'form-status';
+
+    try {
+      const data = new FormData(form);
+      const response = await fetch(form.action, {
+        method: form.method,
+        body: data,
+        headers: { 'Accept': 'application/json' }
+      });
+
+      if (response.ok) {
+        status.textContent = 'Заявка отправлена. Мы свяжемся с вами в ближайшее время.';
+        status.className = 'form-status success';
+        form.reset();
+      } else {
+        status.textContent = 'Ошибка при отправке. Попробуйте ещё раз или свяжитесь по телефону/Telegram.';
+        status.className = 'form-status error';
+      }
+    } catch (err) {
+      status.textContent = 'Сетевая ошибка. Проверьте интернет и попробуйте снова.';
+      status.className = 'form-status error';
+    }
+  });
+</script>
+
+</body>
+</html>
